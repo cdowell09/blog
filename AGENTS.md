@@ -36,3 +36,28 @@
 ## Deployment & Configuration Notes
 - `hugo.toml` keeps a placeholder `baseURL`; GitHub Actions sets the effective Pages URL during CI.
 - For custom domains, add `static/CNAME` and update `baseURL` accordingly.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for `cdowell09/blog`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Use the canonical triage labels. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+This is a single-context repository. See `docs/agents/domain.md`.
+
+## Editorial portfolio standard
+
+Treat every published post as a portfolio artifact for experienced engineers and engineering managers.
+
+- Use concrete, named project evidence where available.
+- Show the problem, design choice, alternatives, results, limitations, and hindsight.
+- Include failures and awkward trade-offs when they demonstrate judgment.
+- Do not present experiments as universal best practices.
+- Prefer independently useful posts with light series cross-linking.
+- Avoid generic thought leadership that cannot be evaluated against real work.
