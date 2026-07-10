@@ -1,6 +1,6 @@
 +++
 title = "GitHub Became My Agent Operating System"
-date = 2026-07-10T07:13:00-07:00
+date = 2026-04-17T08:00:00-07:00
 draft = false
 description = "How GitHub Issues helped me coordinate dozens of coding agents without losing context or control."
 tags = ["ai", "developer-workflows", "engineering", "agents"]
