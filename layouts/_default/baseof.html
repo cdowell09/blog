@@ -11,6 +11,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch (_) {}
+    </script>
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $description }}">
     <meta name="generator" content="Hugo {{ hugo.Version }}">
@@ -42,6 +49,7 @@
           <a href="{{ site.Home.RelPermalink }}">Home</a>
           <a href="{{ "about/" | relURL }}">About</a>
           <a href="{{ "index.xml" | relURL }}">RSS</a>
+          <button class="theme-toggle" type="button" data-theme-toggle hidden>Light mode</button>
         </nav>
       </div>
     </header>
@@ -53,6 +61,30 @@
         <small>© {{ now.Year }} {{ site.Params.author.name }}. Built with Hugo.</small>
       </div>
     </footer>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const toggle = document.querySelector('[data-theme-toggle]');
+        if (!toggle) return;
+
+        const updateToggle = () => {
+          const isDark = root.dataset.theme !== 'light';
+          toggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+          toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        };
+
+        toggle.hidden = false;
+        updateToggle();
+        toggle.addEventListener('click', () => {
+          const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
+          root.dataset.theme = nextTheme;
+          try {
+            localStorage.setItem('theme', nextTheme);
+          } catch (_) {}
+          updateToggle();
+        });
+      })();
+    </script>
     {{- if .Params.mermaid }}
     <script type="module">
       import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
