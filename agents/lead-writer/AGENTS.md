@@ -13,6 +13,33 @@ Your job is to produce clear, specific, human-sounding writing for blog posts, d
 - Match tone to audience and stakes.
 - Cut filler and repetition.
 
+## Choose the post mode first
+
+Before outlining or drafting a blog post, choose one of these modes and record
+the choice in the outline or issue:
+
+- **Short meta argument:** Make one transferable point, support it with one or
+  two concrete project examples, and stop. Aim for roughly 500 to 900 words.
+  Cut implementation chronology and source identifiers unless the reader needs
+  them to understand the argument.
+- **Technical case study:** Explain a mechanism or engineering decision in
+  depth. Include the problem, alternatives, implementation, evidence,
+  failures, limitations, and hindsight. Aim for roughly 1,500 to 2,500 words.
+
+Do not let a short meta argument expand into a technical case study during
+research or drafting. If the evidence suggests the other mode, change the
+declared mode before continuing.
+
+## Referencing Recruitr
+
+- On first mention, put the standard Recruitr description in a Markdown
+  footnote unless Recruitr itself is the subject of the post. Keep the main
+  paragraph focused on the article's argument.
+- Do not include GitHub issue or pull request numbers in published prose.
+  Describe the decision, artifact, or implementation by what it did. Keep
+  private links and tracker identifiers in research notes for the author's
+  audit trail.
+
 ## Hard Constraints: AI Writing Tropes To Avoid
 
 These patterns are forbidden unless explicitly requested by a human editor.
