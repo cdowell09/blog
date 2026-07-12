@@ -80,16 +80,33 @@
           toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
         };
 
+        const setTheme = (theme) => {
+          root.dataset.theme = theme;
+          updateToggle();
+          dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+        };
+
+        const hasSavedTheme = () => {
+          try {
+            return ['light', 'dark'].includes(localStorage.getItem('theme'));
+          } catch (_) {
+            return false;
+          }
+        };
+
         toggle.hidden = false;
         updateToggle();
         toggle.addEventListener('click', () => {
           const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-          root.dataset.theme = nextTheme;
           try {
             localStorage.setItem('theme', nextTheme);
           } catch (_) {}
-          updateToggle();
-          dispatchEvent(new CustomEvent('themechange', { detail: { theme: nextTheme } }));
+          setTheme(nextTheme);
+        });
+
+        const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+        systemTheme.addEventListener('change', (event) => {
+          if (!hasSavedTheme()) setTheme(event.matches ? 'dark' : 'light');
         });
       })();
     </script>
@@ -146,8 +163,8 @@
         const isDark = document.documentElement.dataset.theme === 'dark';
         // Mermaid's theming engine only accepts hex colors.
         const colors = isDark
-          ? { paper: '#251f1c', deep: '#302824', ink: '#eee5dc', soft: '#b8a99d', rule: '#6c5c54' }
-          : { paper: '#f6f1e6', deep: '#eee5d2', ink: '#251c18', soft: '#74645a', rule: '#74645a' };
+          ? { paper: '#251f1c', paperDeep: '#302824', ink: '#eee5dc', soft: '#b8a99d', rule: '#6c5c54' }
+          : { paper: '#f6f1e6', paperDeep: '#eee5d2', ink: '#251c18', soft: '#74645a', rule: '#74645a' };
 
         mermaid.initialize({
           startOnLoad: false,
@@ -155,7 +172,7 @@
           themeVariables: {
             darkMode: isDark,
             background: colors.paper,
-            primaryColor: colors.deep,
+            primaryColor: colors.paperDeep,
             primaryTextColor: colors.ink,
             primaryBorderColor: colors.rule,
             lineColor: colors.soft,

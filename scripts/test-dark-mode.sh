@@ -24,6 +24,7 @@ assert_contains "localStorage.getItem('theme')" 'restores an explicit theme choi
 assert_contains 'data-theme-toggle' 'renders the theme control'
 assert_contains "localStorage.setItem('theme', nextTheme)" 'remembers a changed theme'
 assert_contains "new CustomEvent('themechange'" 'notifies theme-aware diagrams'
+assert_contains "systemTheme.addEventListener('change'" 'follows live system changes without a saved choice'
 
 post_with_diagram=$(find "$build_dir/posts" -type f -name 'index.html' -exec grep -l 'themechange.*renderDiagrams' {} + | head -n 1 || true)
 if [[ -z $post_with_diagram ]]; then
