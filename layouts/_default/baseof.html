@@ -12,6 +12,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (() => {
+        const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try {
+          const savedTheme = localStorage.getItem('theme');
+          document.documentElement.dataset.theme = ['light', 'dark'].includes(savedTheme) ? savedTheme : systemTheme;
+        } catch (_) {
+          document.documentElement.dataset.theme = systemTheme;
+        }
+      })();
+    </script>
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $description }}">
     <meta name="generator" content="Hugo {{ hugo.Version }}">
@@ -43,6 +55,7 @@
         <nav aria-label="Main navigation">
           <a href="{{ "about/" | relURL }}">About</a>
           <a href="{{ "index.xml" | relURL }}">RSS</a>
+          <button class="theme-toggle" type="button" data-theme-toggle hidden>Dark</button>
         </nav>
       </div>
     </header>
@@ -55,6 +68,31 @@
         <a href="{{ "index.xml" | relURL }}">RSS</a>
       </div>
     </footer>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const toggle = document.querySelector('[data-theme-toggle]');
+        if (!toggle) return;
+
+        const updateToggle = () => {
+          const isDark = root.dataset.theme === 'dark';
+          toggle.textContent = isDark ? 'Light' : 'Dark';
+          toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        };
+
+        toggle.hidden = false;
+        updateToggle();
+        toggle.addEventListener('click', () => {
+          const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = nextTheme;
+          try {
+            localStorage.setItem('theme', nextTheme);
+          } catch (_) {}
+          updateToggle();
+          dispatchEvent(new CustomEvent('themechange', { detail: { theme: nextTheme } }));
+        });
+      })();
+    </script>
     <script>
       (() => {
         document.querySelectorAll('.prose a.footnote-ref').forEach((reference, index) => {
@@ -95,39 +133,59 @@
     {{- if .Params.mermaid }}
     <script type="module">
       import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-      mermaid.initialize({
-        startOnLoad: false,
-        theme: 'base',
-        themeVariables: {
-          background: '#f6f1e6',
-          primaryColor: '#eee5d2',
-          primaryTextColor: '#251c18',
-          primaryBorderColor: '#74645a',
-          lineColor: '#74645a',
-          secondaryColor: '#f6f1e6',
-          tertiaryColor: '#f6f1e6',
-          edgeLabelBackground: '#f6f1e6',
-          fontFamily: 'Iowan Old Style, Palatino Linotype, Georgia, serif',
-          fontSize: '16px'
-        },
-        markdownAutoWrap: true,
-        flowchart: {
-          curve: 'linear',
-          htmlLabels: true,
-          nodeSpacing: 24,
-          rankSpacing: 28,
-          padding: 12,
-          wrappingWidth: 140
-        },
-        state: { useMaxWidth: true }
-      });
       // Hugo renders ```mermaid blocks as <pre><code class="language-mermaid">
       document.querySelectorAll('code.language-mermaid').forEach(el => {
         const pre = el.parentElement;
+        const source = el.textContent;
         pre.classList.add('mermaid');
-        pre.textContent = el.textContent;
+        pre.textContent = source;
+        pre.dataset.mermaidSource = source;
       });
-      mermaid.run({ querySelector: '.mermaid' });
+
+      const renderDiagrams = async () => {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        // Mermaid's theming engine only accepts hex colors.
+        const colors = isDark
+          ? { paper: '#251f1c', deep: '#302824', ink: '#eee5dc', soft: '#b8a99d', rule: '#6c5c54' }
+          : { paper: '#f6f1e6', deep: '#eee5d2', ink: '#251c18', soft: '#74645a', rule: '#74645a' };
+
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          themeVariables: {
+            darkMode: isDark,
+            background: colors.paper,
+            primaryColor: colors.deep,
+            primaryTextColor: colors.ink,
+            primaryBorderColor: colors.rule,
+            lineColor: colors.soft,
+            secondaryColor: colors.paper,
+            tertiaryColor: colors.paper,
+            edgeLabelBackground: colors.paper,
+            fontFamily: 'Iowan Old Style, Palatino Linotype, Georgia, serif',
+            fontSize: '16px'
+          },
+          markdownAutoWrap: true,
+          flowchart: {
+            curve: 'linear',
+            htmlLabels: true,
+            nodeSpacing: 24,
+            rankSpacing: 28,
+            padding: 12,
+            wrappingWidth: 140
+          },
+          state: { useMaxWidth: true }
+        });
+
+        document.querySelectorAll('.mermaid').forEach((diagram) => {
+          diagram.removeAttribute('data-processed');
+          diagram.textContent = diagram.dataset.mermaidSource;
+        });
+        await mermaid.run({ querySelector: '.mermaid' });
+      };
+
+      addEventListener('themechange', renderDiagrams);
+      await renderDiagrams();
     </script>
     {{- end }}
   </body>
