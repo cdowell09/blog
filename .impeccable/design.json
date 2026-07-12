@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-12T14:45:00Z",
+  "title": "Design System: Christian Dowell",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "oklch(0.965 0.016 86)",
+        "tonalRamp": ["oklch(0.15 0.008 86)", "oklch(0.27 0.011 86)", "oklch(0.39 0.014 86)", "oklch(0.52 0.016 86)", "oklch(0.65 0.018 86)", "oklch(0.76 0.019 86)", "oklch(0.87 0.018 86)", "oklch(0.965 0.016 86)"]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Pressed Paper",
+        "canonical": "oklch(0.925 0.025 80)",
+        "tonalRamp": ["oklch(0.15 0.012 80)", "oklch(0.27 0.017 80)", "oklch(0.39 0.021 80)", "oklch(0.52 0.025 80)", "oklch(0.65 0.028 80)", "oklch(0.76 0.029 80)", "oklch(0.86 0.027 80)", "oklch(0.95 0.02 80)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Brown-Black Ink",
+        "canonical": "oklch(0.205 0.018 55)",
+        "tonalRamp": ["oklch(0.15 0.014 55)", "oklch(0.205 0.018 55)", "oklch(0.32 0.021 55)", "oklch(0.45 0.022 55)", "oklch(0.58 0.021 55)", "oklch(0.71 0.019 55)", "oklch(0.84 0.015 55)", "oklch(0.95 0.008 55)"]
+      },
+      "soft-ink": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(0.43 0.025 58)",
+        "tonalRamp": ["oklch(0.15 0.012 58)", "oklch(0.27 0.02 58)", "oklch(0.43 0.025 58)", "oklch(0.54 0.025 58)", "oklch(0.65 0.023 58)", "oklch(0.76 0.02 58)", "oklch(0.86 0.015 58)", "oklch(0.95 0.008 58)"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Faded Rule",
+        "canonical": "oklch(0.69 0.035 72)",
+        "tonalRamp": ["oklch(0.15 0.012 72)", "oklch(0.27 0.021 72)", "oklch(0.39 0.028 72)", "oklch(0.52 0.034 72)", "oklch(0.69 0.035 72)", "oklch(0.77 0.03 72)", "oklch(0.86 0.022 72)", "oklch(0.95 0.01 72)"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Pencil Red",
+        "canonical": "oklch(0.48 0.13 29)",
+        "tonalRamp": ["oklch(0.15 0.05 29)", "oklch(0.27 0.09 29)", "oklch(0.38 0.12 29)", "oklch(0.48 0.13 29)", "oklch(0.59 0.12 29)", "oklch(0.7 0.095 29)", "oklch(0.82 0.06 29)", "oklch(0.94 0.025 29)"]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Red Pencil Wash",
+        "canonical": "oklch(0.9 0.035 35)",
+        "tonalRamp": ["oklch(0.15 0.025 35)", "oklch(0.27 0.035 35)", "oklch(0.39 0.042 35)", "oklch(0.52 0.045 35)", "oklch(0.65 0.043 35)", "oklch(0.76 0.04 35)", "oklch(0.86 0.037 35)", "oklch(0.95 0.025 35)"]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus Red",
+        "canonical": "oklch(0.52 0.15 29)",
+        "tonalRamp": ["oklch(0.15 0.055 29)", "oklch(0.27 0.1 29)", "oklch(0.4 0.14 29)", "oklch(0.52 0.15 29)", "oklch(0.62 0.135 29)", "oklch(0.72 0.105 29)", "oklch(0.83 0.065 29)", "oklch(0.95 0.025 29)"]
+      }
+    },
+    "typographyMeta": {
+      "display": {"displayName": "Display", "purpose": "Homepage thesis only."},
+      "headline": {"displayName": "Headline", "purpose": "Page and article titles."},
+      "title": {"displayName": "Index Title", "purpose": "Writing-index entries."},
+      "body": {"displayName": "Reading Text", "purpose": "Sustained prose within a 43rem measure."},
+      "label": {"displayName": "Label", "purpose": "Navigation, metadata, and short section labels."}
+    },
+    "shadows": [],
+    "motion": [
+      {"name": "reduced-by-default", "value": "none", "purpose": "The system uses no decorative or entrance motion."}
+    ],
+    "breakpoints": [
+      {"name": "mobile", "value": "640px"}
+    ]
+  },
+  "components": [
+    {
+      "name": "Site Navigation",
+      "kind": "nav",
+      "refersTo": "navigation-link",
+      "description": "A small-cap author mark and restrained label links above one dark rule.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\">Christian Dowell</a><span><a href=\"#\">About</a><a href=\"#\">RSS</a></span></nav>",
+      "css": ".ds-nav { align-items: baseline; border-bottom: 1px solid var(--ink); color: var(--ink); display: flex; justify-content: space-between; padding: 24px 0 12px; } .ds-nav a { color: inherit; text-decoration: none; } .ds-nav-brand { font: 700 17px/1.2 Iowan Old Style, Palatino, serif; font-variant-caps: small-caps; letter-spacing: .065em; } .ds-nav span { display: flex; font: 700 11px/1.2 system-ui, sans-serif; gap: 20px; letter-spacing: .075em; text-transform: uppercase; } .ds-nav a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }"
+    },
+    {
+      "name": "Writing Index Row",
+      "kind": "custom",
+      "refersTo": "writing-row",
+      "description": "A ruled title and summary row with edge-aligned date metadata.",
+      "html": "<article class=\"ds-writing-row\"><div><h3>GitHub Became My Agent Operating System</h3><p>How shared state made parallel agent work recoverable.</p></div><time>17 Apr 2026</time></article>",
+      "css": ".ds-writing-row { border-bottom: 1px solid var(--rule); color: var(--ink); display: grid; gap: 24px; grid-template-columns: minmax(0,1fr) 128px; padding: 30px 0 34px; } .ds-writing-row h3 { font: 600 32px/1.12 Iowan Old Style, Palatino, serif; letter-spacing: -.018em; margin: 0; } .ds-writing-row p { color: var(--soft-ink); font: 17px/1.55 Iowan Old Style, Palatino, serif; margin: 10px 0 0; max-width: 42rem; } .ds-writing-row time { color: var(--soft-ink); font: 11px/1.45 system-ui, sans-serif; margin-top: 5px; text-align: right; }"
+    },
+    {
+      "name": "Article Header",
+      "kind": "custom",
+      "description": "A large sentence-case title with quiet date and reading-time metadata.",
+      "html": "<header class=\"ds-article-header\"><h1>GitHub Became My Agent Operating System</h1><p>Apr 17, 2026 · 9 min read</p></header>",
+      "css": ".ds-article-header { border-bottom: 1px solid var(--ink); color: var(--ink); padding-bottom: 40px; } .ds-article-header h1 { font: 400 clamp(43px,6vw,85px)/.98 Iowan Old Style, Palatino, serif; letter-spacing: -.045em; margin: 0; max-width: 14ch; } .ds-article-header p { color: var(--soft-ink); font: 11px/1.45 system-ui, sans-serif; letter-spacing: .025em; margin: 26px 0 0; }"
+    },
+    {
+      "name": "Blockquote",
+      "kind": "custom",
+      "description": "An italic passage contained by horizontal rules rather than a colored stripe.",
+      "html": "<blockquote class=\"ds-blockquote\">The tracker became useful when decisions could outlive the session that made them.</blockquote>",
+      "css": ".ds-blockquote { border-bottom: 1px solid var(--rule); border-top: 1px solid var(--rule); color: var(--soft-ink); font: italic 19px/1.7 Iowan Old Style, Palatino, serif; margin: 0; padding: 19px 0; }"
+    },
+    {
+      "name": "Inline Code",
+      "kind": "custom",
+      "refersTo": "inline-code",
+      "description": "A compact pressed-paper mark inside reading text.",
+      "html": "<p class=\"ds-prose\">Run <code>hugo --gc --minify</code> before publishing.</p>",
+      "css": ".ds-prose { color: var(--ink); font: 17px/1.7 Iowan Old Style, Palatino, serif; } .ds-prose code { background: var(--paper-deep); border-radius: 3px; color: var(--ink); font: 14px/1.4 ui-monospace, monospace; padding: 1px 5px; }"
+    },
+    {
+      "name": "Light Code Block",
+      "kind": "custom",
+      "description": "Class-based light syntax highlighting on pressed paper, ready for a separately scoped future dark palette.",
+      "html": "<pre class=\"ds-code\"><code><span class=\"ds-keyword\">const</span> qualifies = labels.<span class=\"ds-function\">has</span>(<span class=\"ds-string\">\"ready-for-agent\"</span>);</code></pre>",
+      "css": ".ds-code { background: var(--paper-deep); border-bottom: 1px solid var(--rule); border-top: 1px solid var(--rule); color: var(--ink); font: 14px/1.5 ui-monospace, monospace; margin: 0; overflow-x: auto; padding: 19px 22px; } .ds-keyword { color: #a3343d; } .ds-function { color: #70469b; } .ds-string { color: #315270; }"
+    },
+    {
+      "name": "Reading Link",
+      "kind": "custom",
+      "refersTo": "reading-link",
+      "description": "An inline link that keeps the reading color and uses a fine underline.",
+      "html": "<p class=\"ds-link-sample\">Read the <a href=\"#\">decision record</a> before implementation.</p>",
+      "css": ".ds-link-sample { color: var(--ink); font: 17px/1.7 Iowan Old Style, Palatino, serif; } .ds-link-sample a { color: inherit; text-decoration-color: currentColor; text-decoration-thickness: .05em; text-underline-offset: .1em; } .ds-link-sample a:hover { text-decoration-color: var(--accent); } .ds-link-sample a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }"
+    },
+    {
+      "name": "Diagram Figure",
+      "kind": "custom",
+      "refersTo": "diagram-figure",
+      "description": "A borderless paper-and-ink margin diagram with a claim-oriented caption.",
+      "html": "<figure class=\"ds-diagram\"><svg viewBox=\"0 0 520 120\" role=\"img\" aria-label=\"A decision flows into a contract and then agent work\"><rect x=\"10\" y=\"35\" width=\"120\" height=\"50\"/><rect x=\"200\" y=\"35\" width=\"120\" height=\"50\"/><rect x=\"390\" y=\"35\" width=\"120\" height=\"50\"/><path d=\"M130 60H200M320 60H390\"/><text x=\"70\" y=\"65\">Decision</text><text x=\"260\" y=\"65\">Contract</text><text x=\"450\" y=\"65\">Agent work</text></svg><figcaption>One decision becomes an execution contract before work fans out.</figcaption></figure>",
+      "css": ".ds-diagram { color: var(--ink); margin: 0; padding: 24px 0 12px; } .ds-diagram svg { fill: var(--paper-deep); height: auto; max-width: 100%; stroke: var(--soft-ink); stroke-width: 1.5; } .ds-diagram text { fill: var(--ink); font: 16px Iowan Old Style, Palatino, serif; stroke: none; text-anchor: middle; } .ds-diagram figcaption { color: var(--soft-ink); font: 14px/1.45 Iowan Old Style, Palatino, serif; margin: 12px 0 0 auto; max-width: 288px; }"
+    },
+    {
+      "name": "Tag Labels",
+      "kind": "chip",
+      "description": "Plain spaced labels without pills, fills, or borders.",
+      "html": "<ul class=\"ds-tags\"><li>AI</li><li>Engineering</li><li>Agents</li></ul>",
+      "css": ".ds-tags { border-top: 1px solid var(--rule); color: var(--soft-ink); display: flex; flex-wrap: wrap; gap: 6px 19px; list-style: none; margin: 0; padding: 16px 0 0; } .ds-tags li { font: 700 11px/1.3 system-ui, sans-serif; letter-spacing: .065em; text-transform: uppercase; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Working Paper",
+    "overview": "The site should feel like a careful set of working notes laid out on warm paper. It is serious without becoming institutional, personal without becoming casual, and designed without looking decorated. The writing is the evidence, so hierarchy comes from type, spacing, and rules.",
+    "keyCharacteristics": ["Warm paper and near-black ink", "Classical book typography with restrained sans-serif labels", "Long, ruled rows instead of cards", "Generous pacing around dense, readable prose", "Muted red reserved for focus, selection, and rare annotations", "Captioned diagrams and sidenotes in the right margin"],
+    "rules": [
+      {"name": "The Markup Rule", "body": "Accent color must occupy less than ten percent of a page. Its rarity gives it meaning.", "section": "colors"},
+      {"name": "The Paper Rule", "body": "The page stays warm and tinted. Pure white, pure black, and cool gray surfaces are forbidden.", "section": "colors"},
+      {"name": "The Reading Measure Rule", "body": "Prose never exceeds 43rem. Large viewports add margin, not longer lines.", "section": "typography"},
+      {"name": "The One Serif Rule", "body": "Display, headings, and prose share the same reading family. Hierarchy comes from scale, weight, and space.", "section": "typography"},
+      {"name": "The Flat Page Rule", "body": "If an element needs a shadow to feel separate, its structure is wrong. Use a rule, a paper tone, or more space.", "section": "elevation"}
+    ],
+    "dos": ["Do keep body copy within the 43rem reading measure.", "Do use warm paper, dark ink, and restrained rules as the default structure.", "Do let empty space separate ideas and create pace.", "Do use the accent only for focus, selection, and rare annotations.", "Do make mobile layouts linear and keep every route free of horizontal overflow.", "Do give every diagram a caption that states its claim.", "Do use descriptive Markdown link text and let the shared renderer style it.", "Do place every diagram and footnote in the right margin beside the text it supports.", "Do use light syntax highlighting on pressed paper while the site is light-only."],
+    "donts": ["Don't use neon developer-terminal styling.", "Don't use generic SaaS dashboards, repeated cards, or pill-heavy interfaces.", "Don't use decorative glass effects, backdrop blur, or glassmorphism.", "Don't use conspicuous animation or treatments that compete with the writing.", "Don't add faux-publication language such as issue numbers, handout numbers, or editorial folios.", "Don't number writing-index entries.", "Don't use side-stripe borders, gradient text, or pure black and white.", "Don't reintroduce the old casual joke as the site's positioning.", "Don't add inline Mermaid colors, fonts, or one-off themes.", "Don't turn links into colored badges, buttons, or external-link icons.", "Don't use full-width or main-column Mermaid diagrams on desktop.", "Don't reduce Mermaid label size to fit a node; wrap the label instead.", "Don't use a dark syntax palette until the site has an explicit dark mode and separately scoped Chroma rules."]
+  }
+}

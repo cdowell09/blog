@@ -37,6 +37,9 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Audit content conventions
+        run: ./scripts/audit-content.sh
+
       - name: Build site
         run: |
           hugo \

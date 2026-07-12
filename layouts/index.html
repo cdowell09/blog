@@ -1,23 +1,26 @@
 {{ define "main" }}
-  <section class="hero">
-    <h1>{{ site.Title }}</h1>
-    <p>{{ .Description | default site.Params.description }}</p>
+  {{ $posts := first 10 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+
+  <section class="home-intro">
+    <h1>Notes on building software with thinking machines.</h1>
   </section>
 
-  <section>
-    <h2>Latest posts</h2>
-    <ul class="post-list">
-      {{ range first 10 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
-        <li>
-          <article>
+  <section class="writing-index" aria-labelledby="writing-index-heading">
+    <h2 id="writing-index-heading">Latest writing</h2>
+    <ol>
+      {{ range $posts }}
+      <li>
+        <article>
+          <div>
             <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-            <p class="meta">{{ .Date.Format "Jan 2, 2006" }}</p>
             <p>{{ .Description | default .Summary }}</p>
-          </article>
-        </li>
+          </div>
+          <p class="index-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>
+        </article>
+      </li>
       {{ else }}
-        <li><p>No posts yet.</p></li>
+      <li><p>No writing yet.</p></li>
       {{ end }}
-    </ul>
+    </ol>
   </section>
 {{ end }}
