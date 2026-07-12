@@ -9,7 +9,7 @@ mermaid = true
 
 Recruitr is an AI recruiting system for candidates and employers. I built it as a side project where I could test ideas about AI-assisted development against a real product with enough moving parts to make the workflow matter.
 
-In February, I wrote about [context loss in AI-assisted development](/posts/context-loss-ai-development/). My concern was that faster code generation was widening the gap between why a feature was requested and what eventually shipped. I thought GitHub already had most of the pieces needed to close that gap. Recruitr became my test of that idea.
+In February, I wrote about [context loss in AI-assisted development]({{< relref "posts/context-loss-ai-development" >}}). My concern was that faster code generation was widening the gap between why a feature was requested and what eventually shipped. I thought GitHub already had most of the pieces needed to close that gap. Recruitr became my test of that idea.
 
 A Markdown file worked well when the workflow was mostly me and one agent. On Recruitr, I was running dozens of agents in parallel and wanted controls that could keep working if that grew to hundreds. It looked less like a solo coding workflow and more like managing a 20-to-50-person engineering team. At that point, code generation was not the bottleneck. I needed to keep two agents from taking the same issue, stop blocked work from starting and recover when a run failed.
 
