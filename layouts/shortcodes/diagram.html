@@ -1,0 +1,12 @@
+{{- $caption := .Get "caption" -}}
+{{- $width := .Get "width" | default "main" -}}
+{{- if not $caption -}}
+  {{- errorf "diagram shortcode requires a caption in %s" .Page.File.Path -}}
+{{- end -}}
+{{- if not (in (slice "main" "full" "margin") $width) -}}
+  {{- errorf "diagram shortcode width must be main, full, or margin in %s" .Page.File.Path -}}
+{{- end -}}
+<figure class="diagram-figure diagram-{{ $width }}">
+  <div class="diagram-canvas">{{ .Inner | markdownify }}</div>
+  <figcaption>{{ $caption | markdownify }}</figcaption>
+</figure>

@@ -21,16 +21,18 @@ Product decisions worked differently. Questions about retaining applicant eviden
 
 ## Turn the decision into an execution contract
 
-Recruitr's coordinator handled the two queues differently:
+Recruitr's coordinator handled the two queues differently. The diagram at right shows the sequence.
 
+{{< diagram caption="One human decision becomes a contract that fans out into parallel agent work." width="margin" >}}
 ```mermaid
-flowchart LR
-    D1["Highest-impact unresolved decision"] --> H["One human decision"]
+flowchart TB
+    D1["`Highest-impact unresolved decision`"] --> H["One human decision"]
     H --> C["Explicit contract"]
     C --> A1["Agent task A"]
     C --> A2["Agent task B"]
     C --> A3["Agent task C"]
 ```
+{{< /diagram >}}
 
 Human decisions ran one at a time as intense grilling sessions between me and an agent. The agent asked one question at a time, challenged assumptions, and kept going until the open choice had a clear answer. Once that answer became a contract, agent work fanned out.
 

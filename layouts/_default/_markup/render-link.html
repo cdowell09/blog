@@ -1,0 +1,7 @@
+{{- $destination := .Destination -}}
+{{- $isExternal := or (strings.HasPrefix $destination "http://") (strings.HasPrefix $destination "https://") -}}
+{{- $href := $destination | safeURL -}}
+{{- if strings.HasPrefix $destination "/" -}}
+  {{- $href = $destination | relURL -}}
+{{- end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $isExternal }} class="external-link" rel="external"{{ end }}>{{ .Text | safeHTML }}</a>

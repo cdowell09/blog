@@ -10,7 +10,7 @@
 - `.github/workflows/hugo.yml` defines PR build checks and Pages deployment.
 
 ## Build, Test, and Development Commands
-- `hugo server -D` runs the local dev server and includes draft content.
+- `hugo server -D --disableFastRender --renderToMemory` runs the local dev server with full rebuilds and includes draft content.
 - `hugo --gc --minify` creates a production build in `public/`.
 - `hugo new content posts/my-new-post.md` scaffolds a new post from the archetype.
 - `hugo --gc --minify --baseURL "https://<user>.github.io/<repo>/"` mirrors CI build behavior when validating GitHub Pages paths.
@@ -23,8 +23,9 @@
 
 ## Testing Guidelines
 - There is no formal test suite yet; treat a production build as the baseline check.
+- Run `./scripts/audit-content.sh` to enforce link and diagram authoring conventions.
 - Before opening a PR, run `hugo --gc --minify` and verify no build errors.
-- Smoke test locally with `hugo server -D`: home page, post page, about page, and `404` route.
+- Smoke test locally with `hugo server -D --disableFastRender --renderToMemory`: home page, post page, about page, and `404` route.
 - For publish-ready posts, confirm `draft = false` and correct date metadata.
 
 ## Commit & Pull Request Guidelines
@@ -61,3 +62,13 @@ Treat every published post as a portfolio artifact for experienced engineers and
 - Do not present experiments as universal best practices.
 - Prefer independently useful posts with light series cross-linking.
 - Avoid generic thought leadership that cannot be evaluated against real work.
+
+## Tufte content conventions
+
+- Follow `docs/authoring.md` for links and diagrams.
+- Keep links in the reading color with fine underlines; do not add icons or button treatments.
+- Wrap every Mermaid block in the `diagram` shortcode with a claim-oriented caption and explicit width.
+- Keep diagram definitions structural. Shared templates own colors, typography, and responsive behavior.
+- Place every diagram in the right margin beside the prose it supports. Reorient dense flows vertically so they remain legible.
+- Use Mermaid markdown strings for long node labels so the shared configuration wraps them. Never shrink label text to make it fit.
+- Write standard Markdown footnotes; the shared layout promotes them to responsive Tufte sidenotes.
