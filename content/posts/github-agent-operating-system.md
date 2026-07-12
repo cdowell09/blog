@@ -7,7 +7,7 @@ tags = ["ai", "developer-workflows", "engineering", "agents"]
 mermaid = true
 +++
 
-Recruitr is an AI recruiting system for candidates and employers. I built it as a side project where I could test ideas about AI-assisted development against a real product with enough moving parts to make the workflow matter.
+Recruitr[^recruitr] gave me a real product with enough moving parts to test ideas about AI-assisted development under load.
 
 In February, I wrote about [context loss in AI-assisted development]({{< relref "posts/context-loss-ai-development" >}}). My concern was that faster code generation was widening the gap between why a feature was requested and what eventually shipped. I thought GitHub already had most of the pieces needed to close that gap. Recruitr became my test of that idea.
 
@@ -77,15 +77,17 @@ Once the dependency lived in GitHub's data model, the planner no longer had to i
 
 The first migration converted 12 dependency relationships. A later bug showed that structured dependencies were only half the answer: the GraphQL query was still rooted in one milestone, so milestone-less work remained invisible. That query omitted work on eligibility onboarding and empty-queue observability. The planner now pages through every open issue and uses labels and dependency state as the source of truth. Milestones and board views narrow what a human wants to see; they no longer decide whether work exists.
 
-One completed Recruitr chain looked like this:
+The dependency chain at right shows one completed Recruitr path.
 
+{{< diagram caption="Submission work remains blocked until packet, PDF, and screening dependencies clear." width="margin" >}}
 ```mermaid
-flowchart LR
+flowchart TB
     Packet["Application packet generator"] --> PDF["Render resume PDF"]
     Screening["Capture screening questions"] --> Submit["Submission capability"]
     Packet --> Submit
     PDF --> Submit
 ```
+{{< /diagram >}}
 
 The submission agent could not begin until the packet, PDF and screening-question work had cleared. No agent needed to reconstruct that sequence from a planning document because the dependency graph made the order explicit.
 
@@ -103,8 +105,7 @@ Engineering teams define ownership boundaries because capable people can still c
 
 ## Merge, not output, completes the transition
 
-An agent opening a pull request does not make its dependent work safe to start. The change may fail CI, receive review comments or conflict with another branch. Recruitr clears a dependency only after the blocking issue closes, which happens when its pull request merges.
-
+{{< diagram caption="Work is complete only after the implementing pull request merges." width="margin" >}}
 ```mermaid
 stateDiagram-v2
     [*] --> HumanGate
@@ -115,6 +116,9 @@ stateDiagram-v2
     PullRequest --> InProgress: changes requested
     InProgress --> ReadyForAgent: claim released
 ```
+{{< /diagram >}}
+
+The transition model at right makes the acceptance event explicit. An agent opening a pull request does not make its dependent work safe to start. The change may fail CI, receive review comments or conflict with another branch. Recruitr clears a dependency only after the blocking issue closes, which happens when its pull request merges.
 
 This limits how far automation can move through the graph. Agents can process the current width in parallel, but they cannot run through a chain of dependent issues while upstream pull requests await acceptance. Human merge decisions remain part of the operating model.
 
@@ -131,3 +135,5 @@ Recruitr is private, so readers cannot inspect its issues. I have reproduced the
 Moving important state out of agent conversations made each new session easier to recover. An agent could find the current decisions, identify ready work, reserve one issue and see exactly what would count as done.
 
 For Recruitr, GitHub became the place where every agent could recover and change the same state. I could build that system with another tracker, but I would keep the same rules: decisions outlive sessions, one run owns each issue, dependencies are machine-readable and only a merge clears a blocker.
+
+[^recruitr]: Recruitr is an AI recruiting system for candidates and employers. I built it as a side project where product, data, consent, and design choices give these workflows something real to push against.

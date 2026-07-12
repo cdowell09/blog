@@ -1,0 +1,81 @@
+/* Light-mode Chroma palette, based on Hugo's built-in github style. */
+.bg,
+.chroma {
+  background-color: var(--paper-deep);
+}
+
+.chroma {
+  color: var(--ink);
+  -webkit-text-size-adjust: none;
+}
+
+.chroma .err { color: #f6f8fa; background-color: #82071e; }
+.chroma .lnlinks { color: inherit; outline: none; text-decoration: none; }
+.chroma .lntd { border: 0; margin: 0; padding: 0; vertical-align: top; }
+.chroma .lntable { border-spacing: 0; margin: 0; padding: 0; }
+.chroma .hl { background-color: #ded8ca; }
+.chroma .lnt,
+.chroma .ln { color: #6f675d; margin-right: 0.4em; padding: 0 0.4em; user-select: none; white-space: pre; }
+.chroma .line { display: flex; }
+.chroma .k,
+.chroma .kc,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr,
+.chroma .kt { color: #a3343d; }
+.chroma .na,
+.chroma .nc,
+.chroma .nx { color: #27231f; }
+.chroma .no,
+.chroma .nd,
+.chroma .nt,
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo,
+.chroma .o,
+.chroma .ow { color: #315f91; }
+.chroma .ni,
+.chroma .nb,
+.chroma .nf,
+.chroma .fm { color: #70469b; }
+.chroma .nl { color: #8a2f2f; font-weight: 700; }
+.chroma .nn,
+.chroma .p { color: #2e2925; }
+.chroma .bp { color: #696158; }
+.chroma .nv,
+.chroma .vc,
+.chroma .vg,
+.chroma .vi,
+.chroma .vm { color: #8a4a20; }
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .dl,
+.chroma .sd,
+.chroma .s2,
+.chroma .se,
+.chroma .sh,
+.chroma .si,
+.chroma .sx,
+.chroma .sr,
+.chroma .s1 { color: #315270; }
+.chroma .ss { color: #294b68; }
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs,
+.chroma .cp,
+.chroma .cpf { color: #666056; }
+.chroma .gd { color: #7d202b; background-color: #f1d9d5; }
+.chroma .ge,
+.chroma .go { color: #2e2925; }
+.chroma .gi { color: #35623f; background-color: #dce9d8; }
+.chroma .gl { text-decoration: underline; }
+.chroma .w { color: var(--paper); }

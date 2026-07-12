@@ -1,15 +1,15 @@
 baseURL = "https://cdowell09.github.io/blog/"
 languageCode = "en-us"
-title = "Christian's Blog"
+title = "Christian Dowell"
 enableRobotsTXT = true
 
 [params]
-  description = "Thoughtful notes on software, systems, and shipping useful things."
+  description = "Notes on software systems, AI, and engineering judgment."
   defaultImage = "/images/og-default.svg"
 
 [params.author]
   name = "Christian Dowell"
-  email = "hello@example.com"
+  email = "christian.dowell.blog@gmail.com"
 
 [outputs]
   home = ["html", "rss"]
@@ -26,6 +26,9 @@ enableRobotsTXT = true
   priority = 0.5
 
 [markup]
+  [markup.highlight]
+    noClasses = false
+    style = "github"
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = false

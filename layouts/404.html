@@ -1,7 +1,8 @@
 {{ define "main" }}
   <section class="not-found">
-    <h1>Page not found</h1>
-    <p>The page you requested does not exist or may have moved.</p>
-    <p><a href="{{ "/" | relURL }}">Return to the homepage</a></p>
+    <p class="error-code">404</p>
+    <h1>This page is not here.</h1>
+    <p>It may have moved, or the address may be incomplete.</p>
+    <p><a href="{{ "/" | relURL }}">Return home</a></p>
   </section>
 {{ end }}

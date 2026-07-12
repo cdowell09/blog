@@ -1,6 +1,6 @@
 +++
 title = "Home"
-description = "My wife got tired of hearing about it, so now I write it down instead."
+description = "Notes on software systems, AI, and engineering judgment."
 +++
 
-Welcome. This is a minimal static blog with fast page loads, clean typography, and no unnecessary extras.
+Notes on software systems, AI, and engineering judgment.

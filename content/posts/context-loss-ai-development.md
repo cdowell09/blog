@@ -21,45 +21,27 @@ To be clear, this isn't a new problem. Software teams have previously struggled 
 
 ## Compression of the feedback loop
 
-AI removes that friction, and with it, the check. A coding assistant doesn't stall on ambiguity, rather it fills gaps with plausible defaults and keeps moving. You can describe a feature in two sentences, get working code in minutes, and ship it before anyone realizes the output doesn't match the original intent. The feedback loop that used to surface misalignment - that slow, forced confrontation with unclear requirements - gets compressed into nothing.
-
-Moreover, each new AI conversation compounds the problem. Every session starts without the prior thread's context - without the decisions, constraints, and trade-offs that shaped the work so far. The distance between "why we decided to build this" and "what actually got built" widens at every handoff: tool to tool, person to person, conversation to conversation.
-
+{{< diagram caption="Each handoff compresses the original rationale." width="margin" >}}
 ```mermaid
-flowchart LR
+flowchart TB
     A["Design
     rationale"] -- paraphrased --> B["Spec"]
     B -- summarized --> C["Ticket"]
     C -- interpreted --> D["AI conversation"]
     D -- generated --> E["Code"]
 
-    style A fill:#f9f9f9,stroke:#999
-    style B fill:#f9f9f9,stroke:#999
-    style C fill:#f9f9f9,stroke:#999
-    style D fill:#f9f9f9,stroke:#999
-    style E fill:#f9f9f9,stroke:#999
-
-    linkStyle 0 stroke:#c00,stroke-width:2px,stroke-dasharray:5 5
-    linkStyle 1 stroke:#c00,stroke-width:2px,stroke-dasharray:5 5
-    linkStyle 2 stroke:#c00,stroke-width:2px,stroke-dasharray:5 5
-    linkStyle 3 stroke:#c00,stroke-width:2px,stroke-dasharray:5 5
 ```
+{{< /diagram >}}
+
+The diagram at right shows what gets lost as rationale passes from design to code. AI removes the friction that once forced teams to revisit those decisions. A coding assistant doesn't stall on ambiguity, rather it fills gaps with plausible defaults and keeps moving. You can describe a feature in two sentences, get working code in minutes, and ship it before anyone realizes the output doesn't match the original intent. The feedback loop that used to surface misalignment - that slow, forced confrontation with unclear requirements - gets compressed into nothing.
+
+Moreover, each new AI conversation compounds the problem. Every session starts without the prior thread's context - without the decisions, constraints, and trade-offs that shaped the work so far. The distance between "why we decided to build this" and "what actually got built" widens at every handoff: tool to tool, person to person, conversation to conversation.
 
 ## Toward closing the traceability gap
 
-I've started thinking about this as a traceability gap — the distance between the original intent behind a decision and what actually gets built. Every lossy handoff in the diagram above widens it. I believe that most teams already have a tool that could close it: GitHub. 
-
-Github already hosts the code, the pull requests, the issues, and the review discussions. The primitives for an unbroken chain from rationale to implementation are all there. They're just not connected to the earlier stages of the process (specs, design decisions, and trade-off discussions that happen before a single line of code is written).
-
-Imagine a workflow where:
-1. Specs could live as Markdown in the repo, reviewed through pull requests just like code. 
-2. Decisions could be captured as PR comments, linked to the exact section of the spec they address. 
-3. Issues could trace back to the spec section that spawned them. 
-
-When a feature ships, you could follow a single chain from the merged PR back through the implementing issue, back through the approved spec, back to the original design rationale.
-
+{{< diagram caption="A connected chain preserves rationale from design through implementation." width="margin" >}}
 ```mermaid
-flowchart LR
+flowchart TB
     A["Design rationale
     (spec PR comment)"] --- B["Spec
     (Markdown in repo)"]
@@ -71,18 +53,19 @@ flowchart LR
     (implementing PR)"]
     E -. traces back to .-> A
 
-    style A fill:#f0f7f0,stroke:#2a7a2a
-    style B fill:#f0f7f0,stroke:#2a7a2a
-    style C fill:#f0f7f0,stroke:#2a7a2a
-    style D fill:#f0f7f0,stroke:#2a7a2a
-    style E fill:#f0f7f0,stroke:#2a7a2a
-
-    linkStyle 0 stroke:#2a7a2a,stroke-width:2px
-    linkStyle 1 stroke:#2a7a2a,stroke-width:2px
-    linkStyle 2 stroke:#2a7a2a,stroke-width:2px
-    linkStyle 3 stroke:#2a7a2a,stroke-width:2px
-    linkStyle 4 stroke:#2a7a2a,stroke-width:2px,stroke-dasharray:5 5
 ```
+{{< /diagram >}}
+
+I've started thinking about this as a traceability gap — the distance between the original intent behind a decision and what actually gets built. Every lossy handoff in the first diagram widens it. The connected chain at right shows how the rationale could survive the path from design through implementation. I believe that most teams already have a tool that could support that chain: GitHub.
+
+Github already hosts the code, the pull requests, the issues, and the review discussions. The primitives for an unbroken chain from rationale to implementation are all there. They're just not connected to the earlier stages of the process (specs, design decisions, and trade-off discussions that happen before a single line of code is written).
+
+Imagine a workflow where:
+1. Specs could live as Markdown in the repo, reviewed through pull requests just like code.
+2. Decisions could be captured as PR comments, linked to the exact section of the spec they address.
+3. Issues could trace back to the spec section that spawned them.
+
+When a feature ships, you could follow a single chain from the merged PR back through the implementing issue, back through the approved spec, back to the original design rationale.
 
 But today, this doesn't happen - GitHub's review surface is built for code, not for product thinking. Non-engineering stakeholders won't review a raw Markdown diff. This tooling gap pushes specs back into Google Docs; decisions back into Slack, and the traceability chain breaks before it ever forms.
 
