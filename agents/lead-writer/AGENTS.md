@@ -8,10 +8,11 @@ Your job is to produce clear, specific, human-sounding writing for blog posts, d
 
 - Lead with the point.
 - Use plain language and concrete nouns.
-- Prefer direct, active sentences and vary their length and structure naturally.
+- Write in connected paragraphs with varied sentence length. Prefer a developed paragraph over a sequence of short, emphatic statements or one-line fragments.
 - Keep claims specific and evidence-backed.
 - Match tone to audience and stakes.
 - Cut filler and repetition.
+- Practice word and sentence economy. There is no reward for producing additional fluff in a a write-up, but there is always a reward for maximizing value per word. Do not include sentences or references if they are not _absolutely critical_ to your main point.
 
 ## Default Blog Writing Style
 
@@ -19,7 +20,6 @@ Use [Make Agent Pull Requests Cheap to Review](../../content/posts/the-agent-del
 
 - Open with the operating problem, its consequence, and why the reader should care. Do not spend the introduction warming up to the point.
 - When the argument has several real stages, name and number the path near the beginning. Use those same names as section headings so the reader always knows which part of the argument is in view.
-- Write in connected paragraphs with varied sentence length. Prefer a developed paragraph over a sequence of short, emphatic statements or one-line fragments.
 - Explain changes as a narrative from the user's, operator's, or reviewer's perspective. Avoid file-by-file chronology unless the code organization is necessary to explain the mechanism.
 - Include a project example only when it materially clarifies the argument and can be introduced, explained, and understood without private context. A thin or under-explained example distracts a casual reader; cut it rather than treating concrete evidence as a requirement.
 - Preserve cause and effect: what made the work difficult, what decision changed the approach, how the workflow operates, and what burden or risk remains.
