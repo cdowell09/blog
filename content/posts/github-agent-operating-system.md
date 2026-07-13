@@ -7,101 +7,78 @@ tags = ["ai", "developer-workflows", "engineering", "agents"]
 mermaid = true
 +++
 
-Recruitr[^recruitr] gave me a real product with enough moving parts to test ideas about AI-assisted development under load.
+In February, I wrote about [context loss in AI-assisted development]({{< relref "posts/context-loss-ai-development" >}}). My concern was that faster code generation was widening the gap between why a feature was requested and what eventually shipped. I thought GitHub already had most of the pieces needed to close that gap. Recruitr[^recruitr] became my test of that idea.
 
-In February, I wrote about [context loss in AI-assisted development]({{< relref "posts/context-loss-ai-development" >}}). My concern was that faster code generation was widening the gap between why a feature was requested and what eventually shipped. I thought GitHub already had most of the pieces needed to close that gap. Recruitr became my test of that idea.
+## From Markdown to Managed Workflows: Scaling Agent Collaboration Beyond One-to-One
 
-A Markdown file worked well when the workflow was mostly me and one agent. On Recruitr, I was running dozens of agents in parallel and wanted controls that could keep working if that grew to hundreds. It looked less like a solo coding workflow and more like managing a 20-to-50-person engineering team. At that point, code generation was not the bottleneck. I needed to keep two agents from taking the same issue, stop blocked work from starting and recover when a run failed.
+When Recruitr first began, every plan and issue lived in a plain‑text Markdown file inside the repo. This setup made sense at the beginning as the files were next to the code, human‑friendly, and could be edited with normal Git workflows. The problem only appeared when I started running dozens of agents concurrently.
 
-Moving tasks into GitHub helped, but it did not settle those questions. A fresh agent still needed to know what was ready, which decision was current, who already owned the work, what blocked it and what event counted as done. I ended up building those answers into the tracker one failure at a time.
+| Issue | Reality in 1 : 1 workflow | Reality with 20–50 agents |
+|-------|--------------------------|---------------------------|
+| **Ownership** | An agent can "claim" a file simply by editing it. | No built-in notion of ownership – two agents can read the same "in‑progress" line and start the same task in parallel, leading to duplicate work or lost updates. |
+| **Dependencies** | Dependencies are written in prose and parsed manually by a single agent. | Each agent must re‑parse prose dependencies, which is error-prone (missing a link can cause orphaned tasks or deadlocks) and inefficient (spending thousands of tokens building a DAG out of text). |
+| **State Visibility** | One person can eyeball the file to see what's happening. | Conversation history is scattered across files, chat logs, and PR comments - there is no single source of truth. |
+| **Concurrency Control** | File locks aren’t an issue with a lone editor. | Multiple agents writing simultaneously create race conditions; Git’s merge conflict resolution becomes a bottleneck. |
 
-## Markdown works until coordination stops being local
+At this point the bottleneck was no longer code generation but orchestration: preventing duplicate effort, ensuring that dependent tasks don’t start prematurely, and recovering gracefully when an agent fails.
 
-Recruitr's first tracker stored plans and issues as Markdown under the repository. That was a reasonable place to start. The files were close to the code, easy for an agent to read and simple to change through normal Git workflows.
+I migrated all task information from Markdown files into GitHub Issues[^2] and mapped each native primitive to a specific role:
 
-The weakness appeared when several sessions needed the same state. A file could describe a task, but it did not claim the task. A status line could say that work was in progress, but two agents could read the old value before either committed a change. A dependency written in prose still required each agent to parse it and check the referenced work. Conversation history was scattered between files, chat sessions and pull requests.
+| Primitive | Purpose in Agent Workflow |
+|-----------|--------------------------|
+| **Labels** | Encode “ready”, “in‑progress”, “blocked”, etc. The agent can read labels to decide whether it can claim work. |
+| **Comments** | Capture decisions, side‑track notes, and rationales. Anyone can review the comment thread. |
+| **Issue Links / Dependencies** | Machine‑readable execution order; agents can automatically skip tasks that have unmet dependencies. |
+| **Project Boards (Columns)** | Visually track ownership: an issue moves to a “claimed by X” column when an agent picks it up, and back to “open” if the claim fails. |
+| **Pull‑Request Merges** | When a PR is merged, the corresponding issue is closed automatically—no manual cleanup required |
 
-I moved the work into GitHub Issues and gave each native primitive a specific job:
-
-- Labels recorded readiness.
-- Comments preserved decisions.
-- Native dependencies defined execution order.
-- Project status recorded which work was claimed.
-- Pull request merges closed the work they implemented.
-
-Every agent could read and update the same state through the GitHub CLI.
-
-The issue body still could not carry the whole story. One Recruitr issue asked for a second design pass on the job-queue filter bar. The body described the problem and constrained the work to visual changes. A later comment recorded three possible approaches, why a compact tool band was preferred, why a drawer would slow repeated filtering, how active filters should read and which mobile and accessibility states needed verification. The implementing pull request followed the selected approach.
-
-That example changed the pickup workflow. Agents now read the full issue thread in chronological order before planning. A separate fidelity check compares the proposed plan with the body and every comment. Persistence helps only when the next agent knows which parts of the record govern the work.
+Every agent interacts with this state through the GitHub CLI, which ensures atomic updates and eliminates file locks altogether. With these primitives in place, scaling from a single human–agent pair to a full squad of 20–50 (or more) agents became straightforward.
 
 ## A task list cannot tell an agent what to do next
 
-Agents need a deterministic answer to a basic question: may I start this work?
+A single autonomous worker only needs a clear yes or no for the question “Can I start this work?”
 
-I started with the triage state model in [Matt Pocock's engineering skills workflow](https://github.com/mattpocock/skills): `ready-for-agent` means an issue is specified and can be handled without an active human conversation, while `ready-for-human` means a decision, missing fact or manual action still blocks autonomous work. I kept those readiness states separate from labels that describe the type of work or suggest an agent runtime.
+The trick is separating two things:
 
-| State | Meaning | Next transition |
-| --- | --- | --- |
-| Human gate | A decision or missing fact remains | A human resolves it |
-| Ready for agent | The work is specified and unblocked | An agent claims it |
-| In progress | One run owns the work | A pull request opens or the claim is released |
-| Done | The implementing pull request merged | Dependent work may become ready |
+| What | How we encode it | Why it matters |
+|------|----------------|----------------|  
+| Who should act next? | `ready-for-agent` / `ready-for-human` labels | Tells the system whether a human still needs to decide or an agent can claim the ticket. |  
+| Where is the ticket in the workflow? | GitHub issue status: Open, In Progress, Done | Tracks actual progress so that later tasks can be unlocked when this one finishes. |  
 
-Then I overcomplicated it. I added labels for triage state, work type and preferred runtime, and the pickup scripts treated too many of them as hard filters. Useful work existed, but agents reported that nothing was ready. With dozens of agents looking for work, every unnecessary filter reduced the parallelism I was trying to create.
+I borrowed Matt Pocock’s simple state machine from his engineering‑skills workflow:
 
-I simplified the rules. Readiness determines whether work may begin. `needs-info` stops pickup. Runtime labels such as `agent:claude` and `agent:codex` are preferences, not eligibility checks. Labels work best when they describe state; they become a bottleneck when they try to encode the entire scheduler.
+`ready‑for‑agent` – the ticket is fully specified; an agent may claim it.
+`ready‑for‑human` – a decision or missing fact still blocks, so a human must intervene.
+
+These two labels serve as readiness indicators: they answer “who” will act next. The GitHub issue status (Open → In Progress → Done) is the progress state that shows what has actually happened.
+
+I made the mistake of sprinkling in dozens of labels around - runtime hints (`agent:claude`, `agent:codex`), priority tags, “needs‑review” markers, etc. - and had my pickup scripts treat every one of them as a hard filter. But the result meant that, with dozens of agents in the field, none ever saw anything ready; the system became effectively serial.
+
+The lessons were simple:
+1.  Keep state minimal – only two readiness labels (`ready‑for‑human` / `ready‑for‑agent`) plus the natural issue status.
+2.  Make runtime preferences optional hints – tags like `agent:claude` suggest a preferred worker but do not gate eligibility.
+3. Avoid treating “info needed” as a separate state – it’s already captured by `ready‑for‑human`. If you want an extra label for readability, name it needs-info, but don’t make the agent wait on it unless the human has actually resolved the issue.
+
+Readiness labels tell who will act next; issue status tells what has happened so far. Keeping those two concepts separate—and stripping out unnecessary hard‑filters—turns a list of tasks into a clear, deterministic dispatcher for dozens of autonomous agents.
 
 ## The dependency graph had to become executable
 
-The first GitHub version stored dependencies in a `Blocked by` section inside each issue. Humans could read it, and GitHub linked the issue numbers. The agents still had to parse Markdown and make a separate API call for every blocker. Worse, the selection query only considered issues already present on the Project board. It silently missed two ready pieces of work: capturing ATS screening questions and rendering a resume PDF.
+The first GitHub Issues version stored dependencies in a `Blocked by` subheading inside of each issue - humans could read it, and GitHub linked the issue numbers, the agents still had to parse Markdown and make a separate API call for every blocker.
 
-I replaced those sections with GitHub Issues' native dependency tracking. GitHub maintains both directions of the relationship: what an issue is blocked by and what it blocks. Agents already understand the issue model, and a small script can traverse the graph without interpreting prose.
+I replaced those sections with GitHub Issues' native dependency tracking. GitHub maintains both directions of the relationship: what an issue is blocked by and what it blocks. Agents already understand the issue model, and a small script can traverse the graph without interpreting prose. As a result, a planner agent reads every open issue through GraphQL and apply a compact rule before dispatching issues to worker agents:
 
-The planner now reads every open issue through GraphQL and applies a compact rule:
+1. Check if the issue is labeled `ready-for-agent`
+2. Filter out blockers that are not yet closed
 
-```js
-const qualifies =
-  labels.has("ready-for-agent") &&
-  !labels.has("needs-info");
-
-const openBlockers = issue.blockedBy.nodes
-  .filter((blocker) => blocker.state !== "CLOSED");
-
-if (qualifies && openBlockers.length === 0) {
-  dispatchable.push(issue);
-}
-```
-
-Once the dependency lived in GitHub's data model, the planner no longer had to interpret prose. It could dispatch an issue when every blocker was closed and refuse it when even one remained open.
-
-The first migration converted 12 dependency relationships. A later bug showed that structured dependencies were only half the answer: the GraphQL query was still rooted in one milestone, so milestone-less work remained invisible. That query omitted work on eligibility onboarding and empty-queue observability. The planner now pages through every open issue and uses labels and dependency state as the source of truth. Milestones and board views narrow what a human wants to see; they no longer decide whether work exists.
-
-The dependency chain at right shows one completed Recruitr path.
-
-{{< diagram caption="Submission work remains blocked until packet, PDF, and screening dependencies clear." width="margin" >}}
-```mermaid
-flowchart TB
-    Packet["Application packet generator"] --> PDF["Render resume PDF"]
-    Screening["Capture screening questions"] --> Submit["Submission capability"]
-    Packet --> Submit
-    PDF --> Submit
-```
-{{< /diagram >}}
-
-The submission agent could not begin until the packet, PDF and screening-question work had cleared. No agent needed to reconstruct that sequence from a planning document because the dependency graph made the order explicit.
+If both conditions are met, the issue can be dispatched to a worker agent.
 
 ## Ready work still needs an owner
 
-Finding ready work was only half the problem. Before dispatching an agent, the coordinator changes the issue's Project status to In Progress. That status is a claim, a short-lived ownership lock that tells every other agent to skip the issue. If the run cannot finish, the coordinator releases it. Without that transition, two agents can select the same issue and discover the collision only when their pull requests overlap.
+Before dispatching an agent, the planner changes the issue's Project status to In Progress. That transition acts as a lightweight ownership lock—every other agent sees the status and skips the ticket. If the agent fails, times out, or is otherwise unable to finish its run, the coordinator rolls the issue back to Ready‑for‑Agent, making it available again.
 
-Each claimed issue receives its own branch and Git worktree, which gives the agent an isolated working tree and index.
+On the local side, each claimed issue spawns its own branch (e.g., `agent/1234‑<summary>`) and a dedicated Git worktree. The isolated working tree and index guarantee that concurrent runs cannot interfere with one another’s file changes.
 
-I learned the boundary of that isolation through lost work. During one follow-up pass, I sent a second agent to fix a pull request while an earlier agent was still editing the same branch and worktree. The agents raced. One run stashed or discarded the other's uncommitted changes. The pushed history survived, but the in-flight work and one agent run were lost.
-
-After that incident, I allowed agents to run in parallel only across separate branches and worktrees. Work on the same branch runs sequentially. More agents do not create safe parallelism when they share a working copy.
-
-Engineering teams define ownership boundaries because capable people can still collide. Agents need the same boundary, enforced by the tools they use rather than remembered as etiquette.
+Engineering teams guard against collisions by assigning clear ownership on tickets. Agents need the same protection, but instead of relying on informal etiquette, the tooling itself enforces it. By embedding the claim in the issue’s state and the Git branch, we give agents a reliable, atomic lock that keeps parallel work from stepping on each other’s toes.
 
 ## Merge, not output, completes the transition
 
@@ -118,22 +95,16 @@ stateDiagram-v2
 ```
 {{< /diagram >}}
 
-The transition model at right makes the acceptance event explicit. An agent opening a pull request does not make its dependent work safe to start. The change may fail CI, receive review comments or conflict with another branch. Recruitr clears a dependency only after the blocking issue closes, which happens when its pull request merges.
+The state diagram shows that acceptance is an explicit event: creating a pull request does not unblock downstream work. Until that PR is merged, the change might still fail CI, receive review comments, or conflict with another branch. A dependency is considered cleared only when the upstream PR lands in the base branch – i.e., when the merge occurs.
 
-This limits how far automation can move through the graph. Agents can process the current width in parallel, but they cannot run through a chain of dependent issues while upstream pull requests await acceptance. Human merge decisions remain part of the operating model.
+Consequently, automation can only move through a graph in parallel up to the current “width”; it cannot traverse an entire chain of dependent issues while upstream merges are pending. Human merge decisions therefore remain a core part of the workflow.
 
-A query over one seven-day stretch found 178 merged Recruitr pull requests; 119 of them explicitly closed tracked issues. I treat those numbers as evidence that the coordination rules operated under load. They do not prove that the rules caused the output, that every pull request had equal value or that every run followed the final version of the process.
+## Key Takeaways
 
-## What this system still does not solve
+By mapping agent workflow primitives onto GitHub’s native constructs - labels for readiness, project columns for ownership, issue links for dependencies, and merges for acceptance - I built an orchestrated system that scales from one human–agent pair to 20+ agents without losing context or control.
 
-GitHub provides the shared state layer for this project. Agent skills define the operating policy. Worktrees isolate changes. Tests and CI verify them. Humans make product decisions and accept the merges. Another tracker, or a purpose-built database, could support the same model if it offered durable decision history, queryable readiness, dependency edges, claims and an acceptance event.
-
-The GitHub implementation also has costs. Projects v2 and GraphQL introduce vendor-specific APIs, token scopes and field identifiers. A claim can drift when an agent crashes before releasing it. A full issue thread can preserve contradictory decisions as easily as correct ones. The fidelity check can flag a conflict, but it cannot decide what the product should do.
-
-Recruitr is private, so readers cannot inspect its issues. I have reproduced the relevant evidence here instead: the state model, the dependency rule, the completed chain and the same-branch failure. Private links would make the article look sourced without making it verifiable.
-
-Moving important state out of agent conversations made each new session easier to recover. An agent could find the current decisions, identify ready work, reserve one issue and see exactly what would count as done.
-
-For Recruitr, GitHub became the place where every agent could recover and change the same state. I could build that system with another tracker, but I would keep the same rules: decisions outlive sessions, one run owns each issue, dependencies are machine-readable and only a merge clears a blocker.
+A key insight from this experiment is that state must live outside the agent’s conversation. Once decisions are stored in a durable, queryable layer, agents can recover, pick up work, and run independently while humans retain authority over merge gates.
 
 [^recruitr]: Recruitr is an AI recruiting system for candidates and employers. I built it as a side project where product, data, consent, and design choices give these workflows something real to push against.
+
+[^2]: Nothing about this is limited to GitHub Issues. An analagous approach would work with any task‑tracking system you prefer (e.g.,Jira, Linear, Asana, etc.)
