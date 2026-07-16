@@ -15,13 +15,13 @@ Once I could run a dozen agents, keeping them busy was easy. Deciding which ques
 
 ## Agent capacity scales; human attention does not
 
-I could start a dozen coding agents at once. Each claimed an issue, worked in an isolated Git worktree, ran tests, and opened a pull request. Their work proceeded independently as long as the issues did not overlap.
+Launching twelve coding agents is trivial — each claims an issue, builds in isolation, runs tests, and opens a pull request. The agents’ work is independent unless two claim overlapping issues. Product decisions, however, do not scale that way. I was pulled into three concurrent decision sessions: retaining applicant evidence, matching‑card claims, and MVP scope. Splitting my focus across those conversations stretched me thin and slowed delivery.
 
 Product decisions worked differently. Questions about retaining applicant evidence, matching-card claims, and MVP scope all came back to me. Three simultaneous decision sessions split one person's focus across three conversations.
 
 ## Turn the decision into an execution contract
 
-Recruitr's coordinator handled the two queues differently. The diagram at right shows the sequence.
+In [GitHub Became My Agent Operating System]({{< relref "posts/github-agent-operating-system" >}}), I described how Recruitr's coordinator handled the two queues differently. The diagram at right shows the sequence.
 
 {{< diagram caption="One human decision becomes a contract that fans out into parallel agent work." width="margin" >}}
 ```mermaid
@@ -37,10 +37,6 @@ flowchart TB
 Human decisions ran one at a time as intense grilling sessions between me and an agent. The agent asked one question at a time, challenged assumptions, and kept going until the open choice had a clear answer. Once that answer became a contract, agent work fanned out.
 
 The labels on individual GitHub issues captured that transition. A `ready-for-human` issue still had an open choice that required a human decision. A `ready-for-agent` issue contained a decision specific enough for an agent to implement and verify. Agents could research the options and draft the resulting brief, but I made the consequential choice.
-
-One Recruitr feature needed to explain why a job matched a candidate. The open choice had several options: let an LLM write plausible prose, derive an explanation from stored matching signals, or show no explanation at all. That choice belonged in the human session because it set the boundary for what the product was allowed to claim.
-
-After grilling the options, I chose deterministic explanations built from observable signals. We turned that choice into an execution contract: generate no card reasoning with an LLM, keep scores separate from explanations, order reasons consistently, and show material unknowns as watchouts. The product decision was finished. An agent could implement the rules and tests without deciding the product again.
 
 ## Learning executive judgment
 
