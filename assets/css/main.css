@@ -1,18 +1,38 @@
 :root {
   color-scheme: light;
-  --paper: oklch(0.965 0.016 86);
-  --paper-deep: oklch(0.925 0.025 80);
-  --ink: oklch(0.205 0.018 55);
-  --soft-ink: oklch(0.43 0.025 58);
-  --rule: oklch(0.69 0.035 72);
-  --accent: oklch(0.48 0.13 29);
-  --accent-soft: oklch(0.9 0.035 35);
-  --focus: oklch(0.52 0.15 29);
+  --light-paper: oklch(0.965 0.016 86);
+  --light-paper-deep: oklch(0.925 0.025 80);
+  --light-ink: oklch(0.205 0.018 55);
+  --light-soft-ink: oklch(0.43 0.025 58);
+  --light-rule: oklch(0.69 0.035 72);
+  --light-accent: oklch(0.48 0.13 29);
+  --light-accent-soft: oklch(0.9 0.035 35);
+  --light-focus: oklch(0.52 0.15 29);
+  --paper: var(--light-paper);
+  --paper-deep: var(--light-paper-deep);
+  --ink: var(--light-ink);
+  --soft-ink: var(--light-soft-ink);
+  --rule: var(--light-rule);
+  --accent: var(--light-accent);
+  --accent-soft: var(--light-accent-soft);
+  --focus: var(--light-focus);
   --font-reading: Iowan Old Style, Palatino Linotype, Book Antiqua, Palatino, Georgia, serif;
   --font-label: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --page-gutter: clamp(1.25rem, 5vw, 5rem);
   --measure: 43rem;
   --wide: 69rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: oklch(0.185 0.012 62);
+  --paper-deep: oklch(0.225 0.016 60);
+  --ink: oklch(0.9 0.018 78);
+  --soft-ink: oklch(0.7 0.023 72);
+  --rule: oklch(0.39 0.025 65);
+  --accent: oklch(0.71 0.11 34);
+  --accent-soft: oklch(0.31 0.055 32);
+  --focus: oklch(0.78 0.13 38);
 }
 
 * {
@@ -106,6 +126,21 @@ nav {
 
 nav a {
   text-decoration: none;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+  text-transform: inherit;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
 }
 
 main.wrap {
@@ -578,6 +613,22 @@ input.margin-toggle {
 }
 
 @media print {
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --paper: var(--light-paper);
+    --paper-deep: var(--light-paper-deep);
+    --ink: var(--light-ink);
+    --soft-ink: var(--light-soft-ink);
+    --rule: var(--light-rule);
+    --accent: var(--light-accent);
+    --accent-soft: var(--light-accent-soft);
+    --focus: var(--light-focus);
+  }
+
+  .theme-toggle {
+    display: none;
+  }
+
   .prose a.external-link::after {
     content: " (" attr(href) ")";
     font-size: 0.8em;
